@@ -25,9 +25,23 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231b4332'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23f6f5f1' font-family='system-ui,sans-serif' font-weight='700' font-size='25'%3ESU%3C/text%3E%3C/svg%3E"
     />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="top" class="page">
+      <div class="layout-shell">
+        <aside id="sidebar" class="sidebar-col" aria-label="Profile sidebar"></aside>
+
+        <main class="main-col">
+          <section id="overview" class="section-stack" aria-label="Overview"></section>
+          <section id="projects-root" class="section-stack-lg" aria-label="Projects"></section>
+          <section id="experience-root" class="section-stack-lg" aria-label="Experience and education"></section>
+          <section id="skills" aria-label="Technical skills"></section>
+          <footer id="contact" class="footer-section" aria-label="Contact information"></footer>
+        </main>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
   </body>
 </html>
