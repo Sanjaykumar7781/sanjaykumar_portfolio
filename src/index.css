@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --page-bg: #f6f5f1;
+    --surface: #ffffff;
+    --surface-muted: #f0eee8;
+    --surface-soft: #faf9f6;
+    --ink: #1b1a17;
+    --ink-secondary: #43413c;
+    --ink-muted: #68655e;
+    --border: #e3e0d8;
+    --border-strong: #cfcbc0;
+    --accent: #1b4332;
+    --accent-link: #235340;
+    --accent-soft: #edf3ef;
+    --accent-border: #c5d6cb;
+  }
+
+  html {
+    background-color: var(--page-bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 2rem;
+  }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+.card-paper {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(27, 26, 23, 0.04);
+}
+
+.accent-badge {
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #f8f8f5;
+  border: 1px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: #143326;
+  border-color: #143326;
+}
+
+.btn-secondary {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.text-link {
+  color: var(--accent-link);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-border);
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: #143326;
+  text-decoration-color: #143326;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean print / PDF resume output */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  .layout-shell {
+    display: block !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .sidebar-col {
+    position: static !important;
+    width: auto !important;
+    margin-bottom: 1rem !important;
+    border-bottom: 1px solid #d4d4d4 !important;
+    padding-bottom: 1rem !important;
+  }
+
+  .card-paper {
+    box-shadow: none !important;
+    border-color: #d4d4d4 !important;
+    break-inside: avoid;
+  }
+
+  section {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+}
